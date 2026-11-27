@@ -13,7 +13,7 @@
     <a class="wordmark" href="#home"><span>III</span> ENERGY POVERTY WORKSHOP</a>
     <nav>
       <a href="#about">About</a><a href="#cfp">Call for Papers</a><a href="#dates">Dates</a>
-      <a href="#publication">Publication</a><a href="#committee">Committee</a><a href="#info">Registration</a>
+      <a href="#publication">Publication</a><a href="#committee">Committee</a><a href="#participants">Participants</a><a href="#info">Registration</a>
     </nav>
     <a class="submit-small" href="mailto:mabetancourt@comillas.edu;sbudria@nebrija.es;cgutierrez@umh.es?subject=Submission%20-%20III%20Workshop%20on%20Energy%20Poverty">Submit a paper</a>
   </div>
@@ -126,6 +126,27 @@
  </div>
 </section>
 
+<section id="participants" class="section participants">
+ <div class="wrap">
+  <div class="cfp-title">
+   <div><span class="overline">PARTICIPANT DIRECTORY</span><h2>Who took part</h2></div>
+   <p>Speakers, participants and organizers of the III Workshop. If you would like to follow up on a presentation or a conversation from Madrid, feel free to get in touch.</p>
+  </div>
+  <div class="dir-tools">
+   <input id="dir-search" type="search" placeholder="Search by name or institution" aria-label="Search participants">
+   <div class="dir-filters" role="group" aria-label="Filter by role">
+    <button type="button" class="active" data-role="all">All</button>
+    <button type="button" data-role="Speaker">Speakers</button>
+    <button type="button" data-role="Participant">Participants</button>
+    <button type="button" data-role="Organizer">Organizers</button>
+   </div>
+  </div>
+  <div id="directory" class="directory" aria-live="polite"></div>
+  <p id="dir-empty" class="dir-empty" hidden>No matches found.</p>
+  <p class="dir-note">Contact details are shared only so that workshop participants can stay in touch. To update or remove your details, please write to the organizers.</p>
+ </div>
+</section>
+
 <section id="info" class="section info">
  <div class="wrap info-grid">
   <div>
@@ -167,4 +188,66 @@
   </div>
  </div>
 </footer>
+<script>
+(function () {
+  // [name, institution, user, domain, roles]. Emails are assembled in the browser to make automatic harvesting harder.
+  var people = [
+    ["Claudio A. Agostini", "Universidad Adolfo Ibáñez", "claudio.agostini", "uai.cl", "Speaker"],
+    ["Aitana Alguacil Denche", "Universidad Pontificia Comillas", "aalguacil", "comillas.edu", "Speaker"],
+    ["José Antonio Ballesteros Figueroa", "Tecnológico de Monterrey", "antonio.ballesteros.f", "tec.mx", "Speaker"],
+    ["Manuel Alejandro Betancourt Odio", "Universidad Pontificia Comillas", "mabetancourt", "comillas.edu", "Organizer"],
+    ["Leslie Bravo Chew", "Universidad Nebrija", "lbravo", "nebrija.es", "Participant"],
+    ["Santiago Budría", "Universidad Nebrija", "sbudria", "nebrija.es", "Organizer"],
+    ["Niccolò Cattabriga", "UNED", "niccolocattabriga", "gmail.com", "Speaker"],
+    ["Pablo de Freitas Hernandez", "University of Campinas (UNICAMP)", "pablodfh", "unicamp.br", "Speaker"],
+    ["Juana Angélica Felipe Fernandes", "Universidad Adolfo Ibáñez", "juana.felipe", "edu.uai.cl", "Speaker"],
+    ["Fernando Fernández Bonilla", "UNED", "f.fernandezbonilla", "cee.uned.es", "Participant"],
+    ["Diogo Nuno Freitas", "Universidade da Madeira", "diogo.freitas", "staff.uma.pt", "Speaker"],
+    ["Luis Alberto Galiano Coloma", "Universidad Miguel Hernández", "lgaliano", "umh.es", "Participant"],
+    ["Antonio Jesús García Amate", "Universidad Pontificia Comillas", "agamate", "comillas.edu", "Speaker"],
+    ["César García Gómez", "Universidad de Valladolid", "cesar.garciag", "uva.es", "Speaker"],
+    ["Zhihang Guan Zhong", "UNED", "zhh.guan", "gmail.com", "Speaker"],
+    ["Carlos Gutiérrez Hita", "Universidad Miguel Hernández", "cgutierrez", "umh.es", "Organizer Speaker"],
+    ["Zineb Idrissi", "Mohammed V University in Rabat", "zineb.idrissi.emi", "gmail.com", "Speaker"],
+    ["Elisenda Jové Llopis", "Universitat Rovira i Virgili", "elisenda.jove", "urv.cat", "Participant"],
+    ["Lilia Karpinska", "Krakow University of Economics", "karpinsl", "uek.krakow.pl", "Speaker"],
+    ["Gladys Elizabeth Kenyon", "Universidad Autónoma de Madrid", "gladys.kenyon", "uam.es", "Speaker"],
+    ["José María Labeaga Azcona", "UNED", "jlabeaga", "cee.uned.es", "Participant"],
+    ["Jon Legarda", "Universidad de Deusto", "jlegarda", "deusto.es", "Speaker"],
+    ["Shahin Maharramli", "Universidad Antonio de Nebrija", "shahinmaharramli", "gmail.com", "Speaker"],
+    ["María José Manjón", "Universidad Pontificia Comillas", "mmanjon", "comillas.edu", "Speaker"],
+    ["Shahriyar Nasirov", "Universidad Adolfo Ibáñez", "shahriyar.nasirov", "uai.cl", "Participant"],
+    ["Pedro Palma", "NOVA University Lisbon", "p.palma", "fct.unl.pt", "Speaker"],
+    ["Fitria Ramlan", "Tyndall National Institute, University College Cork", "fitria.ramlan", "tyndall.ie", "Speaker"],
+    ["Aurora Ruiz Rua", "UNED", "auroraruizrua", "cee.uned.es", "Participant"],
+    ["Carlos Silva", "Universidad Adolfo Ibáñez", "c.silva", "uai.cl", "Speaker"],
+    ["Victoria Taranu", "European Commission, Joint Research Centre", "victoria.taranu", "ec.europa.eu", "Speaker"]
+  ];
+  var box = document.getElementById("directory"), search = document.getElementById("dir-search"),
+      empty = document.getElementById("dir-empty"), buttons = document.querySelectorAll(".dir-filters button"), role = "all";
+  var norm = function (s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
+  people.forEach(function (p) {
+    var mail = p[2] + "@" + p[3], card = document.createElement("div");
+    card.dataset.roles = p[4]; card.dataset.text = norm(p[0] + " " + p[1]);
+    var tags = p[4].split(" ").map(function (r) { return '<em class="tag tag-' + r.toLowerCase() + '">' + r + "</em>"; }).join("");
+    card.innerHTML = "<div class='tags'>" + tags + "</div><b></b><span></span><a></a>";
+    card.querySelector("b").textContent = p[0];
+    card.querySelector("span").textContent = p[1];
+    var a = card.querySelector("a"); a.href = "mailto:" + mail; a.textContent = mail;
+    box.appendChild(card);
+  });
+  function apply() {
+    var q = norm(search.value.trim()), shown = 0;
+    box.querySelectorAll(":scope > div").forEach(function (c) {
+      var ok = (role === "all" || c.dataset.roles.split(" ").indexOf(role) > -1) && (!q || c.dataset.text.indexOf(q) > -1);
+      c.hidden = !ok; if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+  }
+  search.addEventListener("input", apply);
+  buttons.forEach(function (b) { b.addEventListener("click", function () {
+    buttons.forEach(function (x) { x.classList.remove("active"); }); b.classList.add("active"); role = b.dataset.role; apply();
+  }); });
+})();
+</script>
 </body></html>
